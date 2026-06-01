@@ -1,0 +1,391 @@
+/* ===== 翻译插件悬浮按钮样式 ===== */
+
+#translator-fab-container {
+  position: fixed;
+  bottom: 32px;
+  right: 32px;
+  z-index: 2147483647;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+}
+
+#translator-fab {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+  border: 1.5px solid rgba(255,255,255,0.15);
+  box-shadow: 0 4px 24px rgba(0,0,0,0.35), 0 0 0 0 rgba(99,179,237,0);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  outline: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#translator-fab:hover {
+  transform: scale(1.08);
+  box-shadow: 0 6px 32px rgba(0,0,0,0.45), 0 0 20px rgba(99,179,237,0.25);
+}
+
+#translator-fab:active {
+  transform: scale(0.96);
+}
+
+#translator-fab.translating {
+  animation: fab-pulse 1.4s ease-in-out infinite;
+}
+
+#translator-fab svg {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  transition: opacity 0.2s;
+}
+
+@keyframes fab-pulse {
+  0%, 100% { box-shadow: 0 4px 24px rgba(0,0,0,0.35), 0 0 0 0 rgba(99,179,237,0.4); }
+  50%       { box-shadow: 0 4px 24px rgba(0,0,0,0.35), 0 0 0 12px rgba(99,179,237,0); }
+}
+
+/* 状态提示条 */
+#translator-toast {
+  background: rgba(15, 20, 40, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: #e2e8f0;
+  font-size: 13px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.1);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  max-width: 260px;
+  text-align: right;
+  line-height: 1.5;
+}
+
+#translator-toast.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+#translator-toast .toast-progress {
+  display: block;
+  margin-top: 4px;
+  height: 2px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+#translator-toast .toast-progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #63b3ed, #90cdf4);
+  border-radius: 2px;
+  width: 0%;
+  transition: width 0.3s ease;
+}
+
+/* 还原按钮（翻译完成后出现） */
+#translator-restore-btn {
+  background: rgba(15, 20, 40, 0.88);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #90cdf4;
+  font-size: 12px;
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: 1px solid rgba(99,179,237,0.25);
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+  white-space: nowrap;
+  display: none;
+  outline: none;
+}
+
+#translator-restore-btn:hover {
+  background: rgba(99,179,237,0.15);
+  color: #bee3f8;
+}
+
+#translator-restore-btn.visible {
+  display: block;
+}
+
+/* 继续翻译按钮 */
+#translator-continue-btn {
+  background: rgba(15, 20, 40, 0.88);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #68d391;
+  font-size: 12px;
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: 1px solid rgba(104,211,145,0.25);
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+  white-space: nowrap;
+  display: none;
+  outline: none;
+}
+
+#translator-continue-btn:hover {
+  background: rgba(104,211,145,0.15);
+  color: #9ae6b4;
+}
+
+#translator-continue-btn.visible {
+  display: block;
+}
+
+/* 文本翻译按钮（小号，位于主 FAB 上方） */
+#translator-text-fab {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+  border: 1.5px solid rgba(255,255,255,0.12);
+  box-shadow: 0 4px 18px rgba(0,0,0,0.3);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  outline: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#translator-text-fab:hover {
+  transform: scale(1.08);
+  box-shadow: 0 6px 24px rgba(0,0,0,0.4), 0 0 16px rgba(99,179,237,0.2);
+}
+
+#translator-text-fab:active {
+  transform: scale(0.96);
+}
+
+#translator-text-fab svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* 文本翻译对话框 */
+#translator-text-dialog {
+  background: rgba(13, 18, 35, 0.97);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(99, 179, 237, 0.25);
+  border-radius: 10px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.45);
+  padding: 14px;
+  width: 320px;
+  display: none;
+  flex-direction: column;
+  gap: 10px;
+  box-sizing: border-box;
+  max-width: calc(100vw - 64px);
+}
+
+#translator-text-dialog.visible {
+  display: flex;
+}
+
+#tt-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 600;
+  color: #bee3f8;
+}
+
+#tt-close {
+  background: none;
+  border: none;
+  color: #718096;
+  font-size: 18px;
+  cursor: pointer;
+  padding: 0 2px;
+  line-height: 1;
+  transition: color 0.15s;
+}
+
+#tt-close:hover {
+  color: #e2e8f0;
+}
+
+#translator-text-dialog textarea {
+  width: 100%;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.12);
+  color: #e2e8f0;
+  padding: 10px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  line-height: 1.6;
+  outline: none;
+  resize: vertical;
+  min-height: 60px;
+  box-sizing: border-box;
+}
+
+#translator-text-dialog textarea:focus {
+  border-color: rgba(99, 179, 237, 0.5);
+}
+
+#translator-text-dialog textarea::placeholder {
+  color: #4a5568;
+}
+
+#tt-output {
+  opacity: 0.85;
+}
+
+#tt-translate-btn {
+  background: linear-gradient(135deg, #2b6cb0, #2c5282);
+  border: none;
+  color: #bee3f8;
+  padding: 8px 0;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s, opacity 0.15s;
+}
+
+#tt-translate-btn:hover {
+  background: linear-gradient(135deg, #3182ce, #2b6cb0);
+}
+
+#tt-translate-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ===== API Key 配置面板 ===== */
+
+#translator-settings-panel {
+  background: rgba(13, 18, 35, 0.97);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(99, 179, 237, 0.25);
+  border-radius: 10px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.45);
+  padding: 14px 14px 12px;
+  width: 240px;
+  font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+}
+
+#tsp-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #bee3f8;
+  margin-bottom: 8px;
+}
+
+#tsp-desc {
+  font-size: 11px;
+  color: #718096;
+  margin-bottom: 5px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+#tsp-row {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+#tsp-input {
+  flex: 1;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.12);
+  color: #e2e8f0;
+  padding: 6px 9px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace;
+  outline: none;
+  min-width: 0;
+}
+
+#tsp-input:focus {
+  border-color: rgba(99, 179, 237, 0.5);
+}
+
+#tsp-input::placeholder {
+  color: #4a5568;
+}
+
+#tsp-eye {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  color: #a0aec0;
+  width: 28px;
+  height: 28px;
+  border-radius: 5px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background 0.15s;
+}
+
+#tsp-eye:hover {
+  background: rgba(255,255,255,0.12);
+  color: #e2e8f0;
+}
+
+#tsp-actions {
+  display: flex;
+  gap: 7px;
+  justify-content: flex-end;
+}
+
+#tsp-cancel {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  color: #a0aec0;
+  padding: 5px 13px;
+  border-radius: 6px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+#tsp-cancel:hover {
+  background: rgba(255,255,255,0.1);
+  color: #e2e8f0;
+}
+
+#tsp-save {
+  background: linear-gradient(135deg, #2b6cb0, #2c5282);
+  border: none;
+  color: #bee3f8;
+  padding: 5px 13px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+#tsp-save:hover {
+  background: linear-gradient(135deg, #3182ce, #2b6cb0);
+}

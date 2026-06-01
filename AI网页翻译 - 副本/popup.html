@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>一键全文翻译</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      width: 240px;
+      background: #0f1623;
+      color: #e2e8f0;
+      font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+      font-size: 13px;
+    }
+
+    .header {
+      padding: 16px 16px 12px;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+    }
+
+    .header h1 {
+      font-size: 15px;
+      font-weight: 600;
+      color: #bee3f8;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .header h1 svg { flex-shrink: 0; }
+
+    .header p {
+      margin-top: 4px;
+      color: #718096;
+      font-size: 11.5px;
+      line-height: 1.5;
+    }
+
+    .section {
+      padding: 12px 16px;
+    }
+
+    .section label {
+      display: block;
+      color: #a0aec0;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 6px;
+    }
+
+    select {
+      width: 100%;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      color: #e2e8f0;
+      padding: 7px 10px;
+      border-radius: 6px;
+      font-size: 13px;
+      outline: none;
+      cursor: pointer;
+      appearance: none;
+      -webkit-appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%2363b3ed'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 10px center;
+    }
+
+    select:focus { border-color: rgba(99,179,237,0.4); }
+
+    .key-input-wrap {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .key-input-wrap input {
+      flex: 1;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      color: #e2e8f0;
+      padding: 7px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace;
+      outline: none;
+    }
+
+    .key-input-wrap input:focus {
+      border-color: rgba(99,179,237,0.4);
+    }
+
+    .key-input-wrap input::placeholder {
+      color: #4a5568;
+    }
+
+    #toggle-key-btn {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      color: #a0aec0;
+      width: 32px;
+      height: 32px;
+      border-radius: 6px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    #toggle-key-btn:hover {
+      background: rgba(255,255,255,0.1);
+      color: #e2e8f0;
+    }
+
+    .key-status {
+      margin-top: 5px;
+      font-size: 11px;
+      color: #718096;
+      line-height: 1.4;
+    }
+
+    .key-status.saved {
+      color: #68d391;
+    }
+
+    .divider {
+      height: 1px;
+      background: rgba(255,255,255,0.06);
+      margin: 0 16px;
+    }
+
+    .action-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: calc(100% - 32px);
+      margin: 12px 16px;
+      padding: 10px;
+      background: linear-gradient(135deg, #2b6cb0, #2c5282);
+      color: #bee3f8;
+      border: none;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.1s;
+    }
+
+    .action-btn:hover { background: linear-gradient(135deg, #3182ce, #2b6cb0); }
+    .action-btn:active { transform: scale(0.98); }
+
+    .tip {
+      padding: 0 16px 14px;
+      color: #4a5568;
+      font-size: 11px;
+      line-height: 1.6;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <h1>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+        <path d="M12.87 15.07l-2.54-2.51.03-.03A17.52 17.52 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7l1.62-4.33L19.12 17h-3.24z" fill="#63b3ed"/>
+      </svg>
+      一键全文翻译
+    </h1>
+    <p>点击页面右下角悬浮按钮翻译全文</p>
+  </div>
+
+  <div class="section">
+    <label>DeepSeek API Key</label>
+    <div class="key-input-wrap">
+      <input type="password" id="api-key-input" placeholder="sk-xxxxxxxxxxxxxxxx"
+             autocomplete="off" spellcheck="false">
+      <button id="toggle-key-btn" title="显示/隐藏" aria-label="显示/隐藏 API Key">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+          <circle cx="12" cy="12" r="3"/>
+        </svg>
+      </button>
+    </div>
+    <p id="key-status" class="key-status">未配置</p>
+  </div>
+
+  <div class="divider"></div>
+
+  <button class="action-btn" id="translate-btn">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm7 14l4.5-12h-2l-1.12 3H8.62L7.5 7h-2L10 21h2zm-2.62-7l1.62-4.33L12.62 10H9.38z"/>
+    </svg>
+    立即翻译当前页面
+  </button>
+
+  <p class="tip">使用 DeepSeek API 翻译<br>请在下方填入你的 API Key</p>
+
+  <script src="popup.js"></script>
+</body>
+</html>
